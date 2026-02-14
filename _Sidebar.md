@@ -1,12 +1,11 @@
-**SendspinDroid Wiki**
+**SendSpin Player**
 
-### Getting Started
 - [Home](Home)
-
-### Testing
-- [Android Emulator Setup](Android-Emulator-Setup)
-- [Emulator Networking](Emulator-Networking-Guide)
+- [Getting Started](Getting-Started)
+- [Music Assistant](Music-Assistant)
+- [Remote Access](Remote-Access)
+- [Settings and Features](Settings-and-Features)
 
 ---
 
-[Main Repository](https://github.com/chrisuthe/SendspinDroid) | [Releases](https://github.com/chrisuthe/SendspinDroid/releases)
+[Download](https://github.com/chrisuthe/SendspinDroid/releases) | [Privacy Policy](https://chrisuthe.github.io/SendspinDroid/privacy-policy)
