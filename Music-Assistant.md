@@ -1,133 +1,62 @@
-# Music Assistant Integration
+# Music Assistant
 
-When connected to a [Music Assistant](https://music-assistant.io/) server, SendSpin Player becomes a full music browser and controller. You can search your library, manage playlists, control playback queues, and more.
+[Music Assistant](https://music-assistant.io/) is a SendSpin server, so SendSpin Player works as one of its speakers: Music Assistant finds the player on your network, lists it with your other players, and streams to it in sync with them.
 
-> If your server is not running Music Assistant, the app still works for synchronized audio playback -- you just won't have the library browsing features described here.
+## Requirements
 
-## Home Tab
+- **Music Assistant 2.11 or newer.** The player only makes encrypted connections, which older versions don't support. With an older server, the app reports that the server does not support encrypted connections.
+- The Android device on the **same network** as Music Assistant. See [Remote Access](Remote-Access) for the details.
 
-The Home tab shows your music at a glance with horizontal carousels:
+## Adding the Player
 
-- **Recently Played** -- Pick up where you left off
-- **Recently Added** -- New music in your library
-- **Albums**, **Artists**, **Playlists**, **Radio Stations** -- Quick access to your collection
+1. Install the app and give the player a name in the welcome dialog -- see [Getting Started](Getting-Started).
+2. Leave it on **Waiting for a server to connect** (the default). Music Assistant finds it and connects by itself.
+3. If the app shows **Waiting for approval** or **Pair this player**, approve or pair it on the server -- see [Pairing](Pairing).
 
-Tap any item to start playing it or view its details.
+The player then appears among Music Assistant's players, under the name you gave it.
 
-<!-- Screenshot: images/music-assistant/home-tab.png -->
+## Playing Music
 
-## Search
+Choose what to play in **Music Assistant's own interface** -- its web interface or app -- and pick this player as the speaker. Browsing, search, the queue, playlists and favorites all live there.
 
-Tap the **Search** tab to find anything in your library.
+The SendSpin Player app shows what is playing and gives you the controls for it:
 
-- Type in the search bar at the top
-- Use **filter chips** to narrow results: Albums, Artists, Tracks, Playlists, or Radio
-- Results are grouped by category with section headers
-- Tap a result to play it or view details
+- Album art (swipe it for the artist photo), title, artist and album
+- **Previous**, **Play/Pause** and **Next**
+- The progress bar, which you can drag to seek when Music Assistant allows it (on phones and tablets)
+- **Device Volume** -- Music Assistant sees the change
+- **Switch group**
 
-<!-- Screenshot: images/music-assistant/search.png -->
+> Earlier versions of SendSpin Player had a built-in library browser. It has been removed: the app is a player, and Music Assistant's interface does the browsing.
 
-## Library
+## Speaker Groups
 
-The **Library** tab lets you browse your full collection. Swipe between sub-tabs:
+Groups are set up in Music Assistant. The Now Playing screen shows the player's current group under the track (**Group:** ...).
 
-| Sub-Tab | Contents |
-|---|---|
-| **Albums** | All albums with cover art |
-| **Artists** | All artists |
-| **Tracks** | Individual songs |
-| **Playlists** | Your playlists |
-| **Radio** | Internet radio stations |
+The **Switch group** button (two arrows) asks Music Assistant to move this player to the next group. Each press moves it one group on; there is no list to pick from.
 
-Each sub-tab supports sorting and has an overflow menu on each item for quick actions.
+## Renaming the Player
 
-### Quick Actions
+Change the name in **Settings > Player Name**. The player reconnects under the new name, and Music Assistant shows it right away.
 
-Tap the three-dot menu on any album, track, artist, or playlist for:
+## Sync Offset
 
-- **Play** -- Start playing immediately
-- **Play Next** -- Insert after the current track
-- **Add to Queue** -- Append to the end of the queue
-- **Add to Playlist** -- Save to an existing or new playlist
+If this player plays slightly ahead of or behind the others, adjust **Manual Sync Offset** in **Settings > Audio Sync** (see [Settings and Features](Settings-and-Features#manual-sync-offset)).
 
-You can also **long press** an item to access these actions.
+Music Assistant can also set an offset for the player. When it does, its value is used for the rest of the connection, unless you change the offset in the app.
 
-<!-- Screenshot: images/music-assistant/library-albums.png -->
+## Troubleshooting
 
-## Album and Artist Detail Screens
+### The player doesn't appear in Music Assistant
 
-Tap an album or artist to see its detail screen:
+- Check the app's server list says **Waiting for a server to connect** and shows **Listening on port** *number*. If it says **Servers cannot find this device**, the app could not announce itself on this network.
+- Make sure the device and Music Assistant are on the same network. Guest networks, VLANs and "client isolation" settings can stop them from finding each other -- see [Remote Access](Remote-Access#network-requirements).
+- As a workaround, connect from the app instead: [add the server by address](Getting-Started#adding-a-server-by-address), using Music Assistant's address and SendSpin port (for example `192.168.1.100:8927`).
 
-- **Album detail** -- Cover art, track listing, and action buttons (Play, Shuffle, Add to Playlist)
-- **Artist detail** -- Artist image, discography, and top tracks
+### "This server does not support encrypted connections"
 
-Tap any track in the list to start playing from that point. Use the overflow menu on individual tracks for Play Next, Add to Queue, etc.
+Update Music Assistant to 2.11 or newer.
 
-<!-- Screenshot: images/music-assistant/album-detail.png -->
+### The app says "Waiting for approval" or "Pair this player"
 
-## Playlists
-
-The **Playlists** tab shows all your playlists.
-
-### Creating a Playlist
-
-Tap the **+** floating action button to create a new playlist. Give it a name and it's ready to use.
-
-### Adding Tracks to a Playlist
-
-From anywhere in the app -- library, search results, album detail -- tap the overflow menu on a track and choose **Add to Playlist**, then select which playlist.
-
-### Managing a Playlist
-
-Tap a playlist to view its contents. From here you can:
-
-- Tap a track to start playing from that point
-- Remove individual tracks
-- Play or shuffle the entire playlist
-
-<!-- Screenshot: images/music-assistant/playlists.png -->
-
-## Queue Management
-
-The queue shows what's playing now and what's coming up next.
-
-### Viewing the Queue
-
-- On phones, the queue appears as a bottom sheet from the Now Playing screen
-- On tablets (landscape), the queue can appear as a side panel
-
-### Queue Actions
-
-- See the **current track** highlighted at the top
-- View all **upcoming tracks**
-- **Remove** a track by swiping or using the overflow menu
-- If the queue is empty, a **Browse Library** button takes you back to the Library tab
-
-<!-- Screenshot: images/music-assistant/queue.png -->
-
-## Playback Controls
-
-When connected to Music Assistant, you get full playback control:
-
-| Control | What It Does |
-|---|---|
-| **Play / Pause** | Start or pause playback |
-| **Previous** | Go to the previous track |
-| **Next** | Skip to the next track |
-| **Shuffle** | Randomize the play order |
-| **Repeat** | Repeat the current track or queue |
-| **Volume** | Adjust volume with the slider or hardware buttons |
-| **Favorite** | Star a track to mark it as a favorite |
-| **Switch Group** | Change which speaker group you're listening on |
-
-These controls are available on the Now Playing screen, in the mini player, on the lock screen notification, and through Android Auto.
-
-## Multi-Room Playback
-
-If you have multiple players connected to the same SendSpin server:
-
-1. Tap the **Switch Group** button on the Now Playing screen
-2. Select which group of speakers to play through
-3. All speakers in the group play in perfect sync
-
-Each device running SendSpin Player appears as its own player on the server. Group management is handled on the server side.
+Music Assistant wants you to approve or pair the player before it uses it. See [Pairing](Pairing).

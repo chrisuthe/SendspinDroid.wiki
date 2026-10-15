@@ -1,126 +1,49 @@
 # Remote Access
 
-SendSpin Player can connect to your server from anywhere -- not just your home WiFi network. There are three ways to do this.
+SendSpin Player connects to your server **on your local network only**. The Remote ID (WebRTC) and reverse proxy connection methods of earlier versions have been removed.
 
-## Which Method Should I Use?
+## Network Requirements
 
-| Method | Best For | Requires |
-|---|---|---|
-| **Remote ID** | Simplest setup, works from anywhere | Music Assistant with Remote Access enabled |
-| **Reverse Proxy** | Full control, works with any server | A reverse proxy (e.g., Nginx, Caddy) in front of your server |
-| **VPN** | Secure access to your whole network | A VPN server at home (e.g., WireGuard, Tailscale) |
+- The device and the server on the **same network**, over WiFi or Ethernet.
+- The player and the server find each other with **mDNS** (also called Zeroconf or Bonjour):
+  - By default, the player announces itself as `_sendspin._tcp` and listens on port **8928** (or another port if that one is taken; the server list shows the one in use). The server connects to it.
+  - In search mode, the player looks for servers announcing `_sendspin-server._tcp`, and connects to the one you tap.
 
-> With a VPN, you don't need to configure anything special in the app -- just connect to your VPN and use the local connection as if you were home.
+mDNS does not cross between network segments by default. If your network separates devices -- a guest network, VLANs, or WiFi "client isolation" -- either:
 
-## Remote ID (Music Assistant)
+- enable an mDNS repeater or reflector on your router, so the two can find each other, or
+- [add the server by address](Getting-Started#adding-a-server-by-address) in the app. A typed address needs the port too, for example `192.168.1.100:8927`.
 
-If your server runs Music Assistant with Remote Access enabled, this is the easiest option.
+## Listening Away from Home
 
-### What You Need
+There is no built-in way to connect from outside your network. To listen away from home, bring the device onto your home network with a **VPN** (for example WireGuard or Tailscale):
 
-- A Music Assistant server with Remote Access turned on
-- Your 26-character Remote ID (found in the Music Assistant settings)
+1. Connect the device to your VPN.
+2. Discovery does not work over most VPNs, so [add the server by address](Getting-Started#adding-a-server-by-address), using the server's home network address and port.
 
-### Setting It Up
-
-During the **Add Server** wizard:
-
-1. Complete the local connection and Music Assistant login steps
-2. On the **Remote Access** step, choose **Remote Access ID**
-3. Enter your Remote ID, or tap the **QR code** button to scan it
-
-<!-- Screenshot: images/remote-access/remote-id-entry.png -->
-
-### Scanning a QR Code
-
-If you have a QR code for your Remote ID (for example, displayed in Music Assistant's settings):
-
-1. Tap the **QR code scan** button
-2. Point your phone's camera at the QR code
-3. The Remote ID fills in automatically
-
-> **Tip:** You can also display the QR code on another screen (computer, tablet) and scan it with your phone.
-
-### How It Works
-
-Remote ID uses WebRTC to create a direct connection between your phone and your server, even across the internet. The connection is encrypted and routed through Music Assistant's relay infrastructure.
-
-When you're on your home WiFi, the app connects directly to your server (faster, lower latency). When you're away, it automatically switches to the Remote ID connection.
-
-## Reverse Proxy
-
-A reverse proxy sits in front of your server and makes it accessible via a public URL. This gives you full control over authentication and encryption.
-
-### What You Need
-
-- A reverse proxy (Nginx, Caddy, etc.) exposing your SendSpin server
-- A domain name or public IP
-- TLS certificate (strongly recommended)
-
-### Setting It Up
-
-During the **Add Server** wizard:
-
-1. Complete the local connection steps
-2. On the **Remote Access** step, choose **Reverse Proxy**
-3. Enter your proxy URL, for example: `https://music.example.com/sendspin`
-4. Choose your authentication method:
-   - **Username & Password** -- enter your credentials
-   - **Token** -- paste a pre-generated authentication token
-
-<!-- Screenshot: images/remote-access/proxy-setup.png -->
-
-### Authentication
-
-The app sends your credentials as a Bearer token in the WebSocket upgrade request. Your reverse proxy should validate this token and forward the connection to your SendSpin server.
-
-**Login mode:** The app logs in with username/password to obtain a token, then uses that token for subsequent connections.
-
-**Token mode:** You provide a pre-generated token directly. Useful if your proxy uses API keys or if you've obtained a token through another method.
-
-## Connection Priority
-
-The app automatically chooses the best connection method based on your current network:
-
-| Network | Connection Order |
-|---|---|
-| **WiFi / Ethernet** | Local first, then Proxy, then Remote ID |
-| **Cellular** | Proxy first, then Remote ID (skips local) |
-| **VPN** | Proxy first, then Remote ID, then Local |
-
-When you switch networks (for example, leaving home and switching to cellular), the app automatically reconnects using the best available method. You don't need to do anything -- it just keeps playing.
+Exposing your server's SendSpin port to the internet is not supported.
 
 ## Automatic Reconnection
 
-If your connection drops (network change, server restart, etc.), the app automatically tries to reconnect:
+If the connection drops -- the network changes, the server restarts -- the player recovers by itself. How depends on which side connected:
 
-- It cycles through your configured connection methods
-- A banner at the top of the screen shows the reconnection status
-- Playback resumes automatically once reconnected
+- **The server connected to the player** (the default): the player goes back to waiting, and the server reconnects when it can.
+- **The player connected to the server** (search mode, or a saved server): the player retries after 0.5 seconds, then 1, 2, 4, 8, 15 and 30 seconds, then every 60 seconds, with no limit. It retries straight away when the network comes back or the server reappears.
+
+While the player retries, the top bar shows **Reconnecting...** with an amber dot, and a banner shows **Reconnecting to** *server* **(attempt** *N***)**. The notification says the same. Playback resumes when the connection is back. **Switch Server** or **Exit App** stops the retries.
 
 ## Troubleshooting
 
-### Remote ID says "Connection failed"
+### The server can't find the player
 
-- Verify Remote Access is enabled in your Music Assistant settings
-- Check that the Remote ID is correct (26 characters, all uppercase)
-- Make sure your server has internet access for the WebRTC relay
+See [Network Requirements](#network-requirements) above, and [Music Assistant troubleshooting](Music-Assistant#troubleshooting) if your server is Music Assistant.
 
-### Proxy says "Connection refused"
+### The connection keeps dropping
 
-- Verify your proxy URL is correct and accessible from your browser
-- Check that TLS certificates are valid (expired certs will fail)
-- Confirm your authentication credentials are correct
+- On a device that is always on, such as a wall tablet or a TV, turn on **High Power Mode** in **Settings > Performance**. It keeps WiFi and the CPU awake while connected.
+- With High Power Mode on, tap the **battery optimization** row below it to exempt the app from Android's battery optimization.
+- Check the **Network** section of **Stats for Nerds** for a weak WiFi signal.
 
-### Connection keeps dropping
+### "This server does not support encrypted connections"
 
-- On cellular, check your data connection is stable
-- If using a proxy, check your proxy server's logs for errors
-- Try switching between connection methods to isolate the issue
-
-### Audio quality over remote connections
-
-- Remote connections may have higher latency than local WiFi
-- Consider using **Opus** codec for remote connections (smaller bandwidth, good quality)
-- FLAC is best reserved for local WiFi where bandwidth is plentiful
-- See [Settings and Features](Settings-and-Features) for codec configuration
+The server is too old. SendSpin Player needs a server that speaks SendSpin 1.0, such as Music Assistant 2.11 or newer.
