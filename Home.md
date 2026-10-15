@@ -4,7 +4,7 @@ Welcome to the user guide for **SendSpin Player** -- a native Android player for
 
 Turn a phone, tablet or TV into a speaker that plays in perfect sync with every other room in your home. Choose what to play in your SendSpin server -- [Music Assistant](https://music-assistant.io/), for example -- and the app plays it, right on time.
 
-![SendSpin Player on Android TV](images/getting-started/connected-tv.png)
+![SendSpin Player on Android TV](https://github.com/chrisuthe/SendspinDroid/wiki/images/getting-started/connected-tv.png)
 
 ## Guides
 
